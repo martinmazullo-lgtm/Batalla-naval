@@ -1,0 +1,14 @@
+INSTRUCCIONES PARA EJECUTAR BATALLA NAVAL ONLINE:
+
+1. Asegurate de tener Node.js instalado (https://nodejs.org/).
+2. Extrae la carpeta 'batalla-naval-online'.
+3. Abre una terminal dentro de esa carpeta y ejecuta:
+   npm install
+4. Inicia el servidor:
+   npm start
+5. Abre en tu navegador:
+   http://localhost:3000
+
+Nota sobre el Chat de Voz:
+- En localhost funciona directamente.
+- Si lo subis a internet (Render, Railway, etc.), funciona automaticamente porque usa HTTPS.

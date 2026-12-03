@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Batalla Naval Online - Multijugador, Bots & Voz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- MODAL DE INGRESO / REGISTRO DE JUGADOR Y SALA -->
+    <div id="lobbyModal" class="modal-overlay">
+        <div class="naval-modal">
+            <div class="radar-emblem">⚓</div>
+            <h1>BATALLA NAVAL</h1>
+            <p class="subtitle">Regístrate en una sala con tu apodo para combatir contra amigos o bots tácticos.</p>
+
+            <div class="form-group">
+                <label for="playerNameInput">Tu Nombre / Rango</label>
+                <input type="text" id="playerNameInput" placeholder="Ej. Capitán Martín" maxlength="16" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="roomIdInput">Código de Sala</label>
+                <input type="text" id="roomIdInput" value="ATLANTICO-1" maxlength="18" autocomplete="off">
+            </div>
+
+            <div class="form-group">
+                <label for="botDifficultySelect">Dificultad del Bot (si juegas solo)</label>
+                <select id="botDifficultySelect">
+                    <option value="easy">🟢 Cadete (Fácil - Disparos aleatorios)</option>
+                    <option value="medium" selected>🟡 Capitán (Medio - Cacería de barcos heridos)</option>
+                    <option value="hard">🔴 Almirante (Difícil - Mapa de calor táctico)</option>
+                </select>
+            </div>
+
+            <div class="modal-actions">
+                <button id="btnJoinFriend" class="btn-naval btn-blue">👥 Crear / Unirse con Amigo</button>
+                <button id="btnJoinBot" class="btn-naval btn-green">🤖 Jugar vs Bot</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE VICTORIA / DERROTA -->
+    <div id="endModal" class="modal-overlay hidden">
+        <div class="naval-modal">
+            <div id="endIcon" class="radar-emblem">🏆</div>
+            <h2 id="endTitle">¡VICTORIA NAVAL!</h2>
+            <p id="endSubtitle" class="subtitle"></p>
+            <button id="btnRematch" class="btn-naval btn-green" style="width:100%;">🔄 Jugar Revancha</button>
+        </div>
+    </div>
+
+    <!-- BARRA SUPERIOR DE MANDO -->
+    <header class="command-bar">
+        <div class="brand-area">
+            <span class="brand-title">⚓ BATALLA NAVAL</span>
+            <span class="room-pill">Sala: <strong id="displayRoomId">-</strong></span>
+        </div>
+
+        <div class="status-pill" id="statusBanner">Esperando conexión...</div>
+
+        <div class="controls-area">
+            <button id="btnMic" class="btn-voice muted" title="Activar o silenciar micrófono">
+                🎙️ <span id="micLabel">Voz OFF</span>
+            </button>
+            <button id="btnSound" class="btn-sound" title="Activar/Silenciar efectos de sonido">🔊 SFX</button>
+            <button id="btnLeave" class="btn-leave">Salir</button>
+        </div>
+    </header>
+
+    <!-- ÁREA PRINCIPAL DE COMBATE -->
+    <main class="battle-arena">
+        <!-- PANEL IZQUIERDO: FLOTA PROPIA -->
+        <section class="board-panel">
+            <div class="panel-header">
+                <span class="commander-tag ally" id="myNameLabel">Tu Flota</span>
+                <span class="fleet-counter" id="myFleetCounter">5 barcos a flote</span>
+            </div>
+
+            <!-- CONTROLES DE DESPLIEGUE (SOLO VISIBLES EN FASE SETUP) -->
+            <div id="setupToolbar" class="setup-toolbar">
+                <div class="ship-dock" id="shipDock"></div>
+                <div class="setup-buttons">
+                    <button id="btnRotate" class="btn-tool">🔄 Rotar (<span id="orientationLabel">Horizontal</span>)</button>
+                    <button id="btnRandom" class="btn-tool">🎲 Aleatorio</button>
+                    <button id="btnReady" class="btn-ready" disabled>⚔️ ¡Listo para Combate!</button>
+                </div>
+            </div>
+
+            <div class="grid-wrapper">
+                <div id="myBoard" class="naval-grid"></div>
+            </div>
+        </section>
+
+        <!-- PANEL DERECHO: RADAR DE ATAQUE (FLOTA ENEMIGA) -->
+        <section class="board-panel">
+            <div class="panel-header">
+                <span class="commander-tag enemy" id="oppNameLabel">Rival</span>
+                <span class="fleet-counter" id="oppFleetCounter">Esperando...</span>
+            </div>
+
+            <div class="radar-hint" id="radarHint">Ubica tus barcos para habilitar el radar de ataque.</div>
+
+            <div class="grid-wrapper">
+                <div id="enemyBoard" class="naval-grid enemy-grid"></div>
+            </div>
+
+            <!-- INDICADOR DE BARCOS ENEMIGOS HUNDIDOS -->
+            <div class="enemy-ships-status" id="enemyShipsStatus"></div>
+        </section>
+    </main>
+
+    <!-- BARRA INFERIOR: CHAT DE TEXTO Y BITÁCORA -->
+    <footer class="comm-footer">
+        <div class="chat-container">
+            <div id="chatMessages" class="chat-messages"></div>
+            <form id="chatForm" class="chat-input-row">
+                <input type="text" id="chatInput" placeholder="Enviar mensaje por radio..." autocomplete="off">
+                <button type="submit">Enviar</button>
+            </form>
+        </div>
+        <div class="legend-bar">
+            <span><i class="dot water"></i> Agua</span>
+            <span><i class="dot hit"></i> Impacto</span>
+            <span><i class="dot sunk"></i> Hundido</span>
+        </div>
+    </footer>
+
+    <div id="remoteAudios"></div>
+    <div id="toastMsg" class="toast hidden"></div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</body>
+</html>

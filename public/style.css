@@ -1,0 +1,607 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+    background: radial-gradient(circle at 50% 20%, #0d2b45 0%, #051320 100%);
+    color: #e6f1ff;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+/* --- MODALES --- */
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(2, 10, 18, 0.86);
+    backdrop-filter: blur(5px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.naval-modal {
+    background: linear-gradient(180deg, #102a43 0%, #091c2e 100%);
+    border: 2px solid #38bdf8;
+    border-radius: 14px;
+    padding: 28px;
+    width: 420px;
+    max-width: 92vw;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(56, 189, 248, 0.25);
+}
+
+.radar-emblem {
+    font-size: 40px;
+    margin-bottom: 6px;
+}
+
+.naval-modal h1, .naval-modal h2 {
+    letter-spacing: 2px;
+    color: #38bdf8;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #9fb3c8;
+    margin-bottom: 18px;
+}
+
+.form-group {
+    text-align: left;
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: #7dd3fc;
+    margin-bottom: 4px;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 7px;
+    border: 1px solid #244c6e;
+    background: #061523;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 16px;
+}
+
+.btn-naval {
+    flex: 1;
+    padding: 11px 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    cursor: pointer;
+    transition: transform 0.15s, filter 0.15s;
+}
+.btn-naval:hover { transform: translateY(-2px); filter: brightness(1.1); }
+.btn-blue { background: linear-gradient(180deg, #0284c7, #0369a1); color: #fff; }
+.btn-green { background: linear-gradient(180deg, #16a34a, #15803d); color: #fff; }
+
+/* --- BARRA SUPERIOR --- */
+.command-bar {
+    height: 50px;
+    background: rgba(6, 20, 34, 0.95);
+    border-bottom: 1px solid #1e3a5f;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+    gap: 10px;
+}
+
+.brand-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.brand-title {
+    font-weight: 900;
+    font-size: 17px;
+    letter-spacing: 1px;
+    color: #38bdf8;
+}
+
+.room-pill {
+    background: #102a43;
+    border: 1px solid #244c6e;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    color: #bae6fd;
+}
+
+.status-pill {
+    background: linear-gradient(90deg, rgba(14, 116, 144, 0.35), rgba(3, 105, 161, 0.35));
+    border: 1px solid #0284c7;
+    padding: 5px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #f0f9ff;
+    text-align: center;
+}
+
+.controls-area {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-voice {
+    border: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-voice.muted { background: #dc2626; color: #fff; }
+.btn-voice.active { background: #16a34a; color: #fff; box-shadow: 0 0 12px #22c55e; }
+
+.btn-sound, .btn-leave {
+    background: #1e3a5f;
+    color: #e0f2fe;
+    border: 1px solid #335c8d;
+    padding: 6px 10px;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.btn-leave:hover { background: #991b1b; border-color: #ef4444; }
+
+/* --- ARENA DE BATALLA --- */
+.battle-arena {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 32px;
+    padding: 10px 20px;
+    overflow: auto;
+}
+
+.board-panel {
+    background: rgba(9, 28, 46, 0.85);
+    border: 1px solid #1e4976;
+    border-radius: 12px;
+    padding: 12px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+
+.panel-header {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.commander-tag {
+    padding: 3px 10px;
+    border-radius: 5px;
+    font-weight: 800;
+    font-size: 13px;
+}
+.commander-tag.ally { background: #0284c7; color: #fff; }
+.commander-tag.enemy { background: #dc2626; color: #fff; }
+
+.fleet-counter {
+    font-size: 12px;
+    color: #9fb3c8;
+    font-weight: 600;
+}
+
+/* --- HERRAMIENTAS DE POSICIONAMIENTO --- */
+.setup-toolbar {
+    width: 100%;
+    background: #061626;
+    border: 1px solid #1e3a5f;
+    border-radius: 8px;
+    padding: 8px;
+    margin-bottom: 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.ship-dock {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+}
+
+.dock-ship {
+    background: #102a43;
+    border: 1px solid #335c8d;
+    border-radius: 5px;
+    padding: 4px 8px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.dock-ship.selected {
+    border-color: #38bdf8;
+    background: #0369a1;
+    box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+}
+.dock-ship.placed {
+    opacity: 0.5;
+    border-color: #16a34a;
+}
+
+.setup-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+}
+
+.btn-tool, .btn-ready {
+    padding: 5px 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+.btn-tool { background: #1e3a5f; color: #e0f2fe; }
+.btn-ready { background: #16a34a; color: #fff; }
+.btn-ready:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.radar-hint {
+    font-size: 12px;
+    color: #7dd3fc;
+    margin-bottom: 8px;
+    min-height: 18px;
+}
+
+/* --- TABLERO OCEÁNICO CON ANIMACIÓN DE OLAS --- */
+.grid-wrapper {
+    position: relative;
+    padding: 4px;
+    background: #04101c;
+    border: 2px solid #244c6e;
+    border-radius: 8px;
+}
+
+.naval-grid {
+    display: grid;
+    grid-template-columns: 24px repeat(10, 34px);
+    grid-template-rows: 24px repeat(10, 34px);
+    gap: 2px;
+    position: relative;
+    background: linear-gradient(135deg, #072947 0%, #0b3c66 50%, #06223b 100%);
+    background-size: 200% 200%;
+    animation: oceanWave 8s ease infinite;
+}
+
+@keyframes oceanWave {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.coord-header {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+    color: #7dd3fc;
+    background: rgba(4, 16, 28, 0.8);
+}
+
+.cell {
+    width: 34px;
+    height: 34px;
+    background: rgba(14, 116, 144, 0.22);
+    border: 1px solid rgba(56, 189, 248, 0.2);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s;
+}
+
+.enemy-grid.active-turn .cell:not(.shot-done) {
+    cursor: crosshair;
+}
+.enemy-grid.active-turn .cell:not(.shot-done):hover {
+    background: rgba(239, 68, 68, 0.35);
+    border-color: #f87171;
+    box-shadow: inset 0 0 8px rgba(239, 68, 68, 0.8);
+}
+
+.cell.preview-valid {
+    background: rgba(34, 197, 94, 0.45) !important;
+    border-color: #4ade80 !important;
+}
+.cell.preview-invalid {
+    background: rgba(239, 68, 68, 0.45) !important;
+    border-color: #f87171 !important;
+}
+
+/* --- RENDERIZADO VISUAL Y ANIMACIONES DE BARCOS --- */
+.ship-overlay {
+    position: absolute;
+    pointer-events: none;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px;
+    animation: shipFloat 3.2s ease-in-out infinite;
+    transition: filter 0.4s, opacity 0.4s;
+}
+
+@keyframes shipFloat {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-1.5px) rotate(0.6deg); }
+}
+
+.ship-hull {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, #94a3b8 0%, #475569 50%, #334155 100%);
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.65), inset 0 2px 3px rgba(255,255,255,0.4);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-evenly;
+}
+
+/* Detalles de cubierta / torretas del barco */
+.ship-turret {
+    width: 8px;
+    height: 8px;
+    background: #1e293b;
+    border: 1px solid #94a3b8;
+    border-radius: 50%;
+}
+
+.ship-overlay.sunk-ship {
+    animation: shipSink 1.1s forwards ease-in;
+}
+
+@keyframes shipSink {
+    0% { transform: scale(1) rotate(0deg); filter: brightness(1.5) sepia(1) hue-rotate(-30deg); }
+    40% { transform: scale(1.06) rotate(-2deg); filter: brightness(0.8) saturate(2); }
+    100% { transform: scale(0.95) rotate(1deg); filter: brightness(0.45) grayscale(0.7); opacity: 0.85; }
+}
+
+/* --- ANIMACIONES DE EXPLOSIÓN, FUEGO Y SALPICADURA DE AGUA --- */
+.marker {
+    position: relative;
+    z-index: 6;
+    pointer-events: none;
+}
+
+/* Salpicadura de agua (Miss) */
+.marker-miss {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: #bae6fd;
+    box-shadow: 0 0 8px #38bdf8;
+    animation: waterSplash 0.65s ease-out;
+}
+.marker-miss::after {
+    content: '';
+    position: absolute;
+    inset: -6px;
+    border: 2px solid #7dd3fc;
+    border-radius: 50%;
+    opacity: 0;
+    animation: rippleRing 0.8s ease-out;
+}
+
+@keyframes waterSplash {
+    0% { transform: scale(0.2); opacity: 0.2; }
+    50% { transform: scale(1.35); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.9; }
+}
+
+@keyframes rippleRing {
+    0% { transform: scale(0.4); opacity: 0.95; }
+    100% { transform: scale(2.1); opacity: 0; }
+}
+
+/* Explosión e incendio activo (Hit / Sunk) */
+.marker-hit {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    animation: explosionBurst 0.55s cubic-bezier(0.18, 0.89, 0.32, 1.28), flameFlicker 0.9s infinite alternate 0.55s;
+}
+
+.marker-hit::before {
+    content: '💥';
+}
+
+.marker-hit.burning::before {
+    content: '🔥';
+}
+
+.marker-hit::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(251, 146, 60, 0.9) 0%, rgba(239, 68, 68, 0) 70%);
+    animation: shockwave 0.7s ease-out forwards;
+}
+
+@keyframes explosionBurst {
+    0% { transform: scale(0.2) rotate(-25deg); filter: brightness(2.5); }
+    60% { transform: scale(1.55) rotate(12deg); filter: brightness(1.8); }
+    100% { transform: scale(1) rotate(0deg); filter: brightness(1); }
+}
+
+@keyframes shockwave {
+    0% { transform: scale(0.3); opacity: 1; }
+    100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes flameFlicker {
+    0% { transform: scale(0.92) translateY(0px); filter: drop-shadow(0 0 4px #f97316); }
+    100% { transform: scale(1.1) translateY(-2px); filter: drop-shadow(0 0 9px #ef4444); }
+}
+
+/* Sacudida de pantalla al recibir impacto */
+@keyframes boardShake {
+    0%, 100% { transform: translate(0, 0); }
+    20% { transform: translate(-5px, 3px); }
+    40% { transform: translate(5px, -3px); }
+    60% { transform: translate(-4px, -2px); }
+    80% { transform: translate(4px, 2px); }
+}
+.shake-impact {
+    animation: boardShake 0.4s ease-in-out;
+}
+
+.enemy-ships-status {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+    min-height: 22px;
+}
+.sunk-badge {
+    background: rgba(220, 38, 38, 0.25);
+    border: 1px solid #ef4444;
+    color: #fca5a5;
+    font-size: 11px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-decoration: line-through;
+}
+
+/* --- BARRA INFERIOR Y CHAT --- */
+.comm-footer {
+    height: 54px;
+    background: #04101c;
+    border-top: 1px solid #1e3a5f;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 18px;
+}
+
+.chat-container {
+    position: relative;
+    width: 340px;
+}
+
+.chat-messages {
+    position: absolute;
+    bottom: 38px;
+    left: 0;
+    width: 100%;
+    max-height: 120px;
+    overflow-y: auto;
+    background: rgba(6, 20, 34, 0.88);
+    border: 1px solid #1e3a5f;
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.chat-messages:empty { display: none; }
+
+.chat-input-row {
+    display: flex;
+    height: 30px;
+}
+.chat-input-row input {
+    flex: 1;
+    background: #0f2942;
+    border: 1px solid #244c6e;
+    border-radius: 6px 0 0 6px;
+    padding: 0 10px;
+    color: #fff;
+    font-size: 12px;
+}
+.chat-input-row button {
+    background: #0284c7;
+    color: #fff;
+    border: none;
+    padding: 0 12px;
+    border-radius: 0 6px 6px 0;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.legend-bar {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: #9fb3c8;
+}
+.legend-bar span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.dot.water { background: #38bdf8; }
+.dot.hit { background: #f97316; }
+.dot.sunk { background: #ef4444; }
+
+.toast {
+    position: fixed;
+    top: 64px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #dc2626;
+    color: #fff;
+    padding: 9px 18px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 13px;
+    z-index: 2000;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+}
+.hidden { display: none !important; }
